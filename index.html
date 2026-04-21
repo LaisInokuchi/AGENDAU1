@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agend-Au | Gestão Veterinária Electropop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        popLime: '#CCFF00',
+                        popOrange: '#FF6B00',
+                        popPink: '#F900FF',
+                        popBlue: '#5200FF',
+                        popDark: '#0D0026',
+                        popLight: '#F8F7FF', 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7FF;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(82, 0, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-item.active {
+            background-color: #CCFF00;
+            color: #0D0026;
+            box-shadow: 0 4px 20px rgba(204, 255, 0, 0.4);
+            font-weight: 800;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .img-error .logo-placeholder { display: flex !important; }
+        .img-error img { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+<aside class="w-full md:w-64 bg-popDark text-white flex-shrink-0 z-50 shadow-2xl border-r border-popBlue/20 min-h-screen">
+    <div class="p-6 sticky top-0">
+        <div class="flex items-center gap-3 mb-10">
+            <div id="logo-container" class="bg-white p-1 rounded-xl flex items-center justify-center overflow-hidden w-12 h-12 shadow-[0_0_15px_rgba(82,0,255,0.4)]">
+                <img src="agro-removebg-preview.png" 
+                     alt="Logo Agro 3D" 
+                     class="w-full h-full object-contain"
+                     onerror="this.parentElement.classList.add('img-error')">
+                <div class="logo-placeholder hidden w-full h-full bg-popBlue text-white flex items-center justify-center rounded-lg">
+                    <i class="fas fa-paw text-xl"></i>
+                </div>
+            </div>
+            <div>
+                <h1 class="text-xl font-black tracking-tighter leading-none">Agend-Au</h1>
+            </div>
+        </div>
+        
+        <nav class="space-y-3">
+            <button onclick="switchTab('dashboard')" id="btn-dashboard" class="sidebar-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+                <i class="fas fa-th-large"></i> Dashboard
+            </button>
+            <button onclick="switchTab('agenda')" id="btn-agenda" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-400 hover:text-white hover:bg-white/10">
+                <i class="fas fa-calendar-alt"></i> Agenda Inteligente
+            </button>
+            <button onclick="switchTab('crm')" id="btn-crm" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-400 hover:text-white hover:bg-white/10">
+                <i class="fas fa-users"></i> CRM / Clientes
+            </button>
+            <button onclick="switchTab('clinica')" id="btn-clinica" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-400 hover:text-white hover:bg-white/10">
+                <i class="fas fa-file-medical"></i> Saúde Animal
+            </button>
+            <button onclick="switchTab('portal')" id="btn-portal" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-400 hover:text-white hover:bg-white/10 border border-white/10 mt-10">
+                <i class="fas fa-external-link-alt text-popLime"></i> Portal do Tutor
+            </button>
+        </nav>
+
+        <div class="mt-20 p-4 bg-white/5 rounded-2xl border border-white/10 hidden md:block">
+            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-2">Equipe</p>
+            <p class="text-xs font-bold">Douglas Silva</p>
+            <p class="text-xs font-bold">Laís Vieira</p>
+        </div>
+    </div>
+</aside>
+
+<main class="flex-1 p-6 md:p-10 relative">
+    
+    <!-- ABA: DASHBOARD (VISÃO GERAL) -->
+    <section id="tab-dashboard" class="animate-fade">
+        <header class="mb-10">
+            <h2 class="text-5xl font-black text-popDark uppercase tracking-tighter">Visão Geral</h2>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div class="glass-card p-6 rounded-[2rem] border-b-8 border-popBlue">
+                <p class="text-[10px] font-black text-popBlue uppercase tracking-widest mb-1">Consultas Hoje</p>
+                <div class="flex items-end gap-2">
+                    <span class="text-4xl font-black text-popDark">18</span>
+                    <span class="text-xs font-bold text-popBlue mb-1">+4 agendadas</span>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-[2rem] border-b-8 border-popLime">
+                <p class="text-[10px] font-black text-popDark uppercase tracking-widest mb-1">Faturamento Dia</p>
+                <div class="flex items-end gap-2">
+                    <span class="text-4xl font-black text-popDark">R$ 2.450</span>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-[2rem] border-b-8 border-popPink">
+                <p class="text-[10px] font-black text-popPink uppercase tracking-widest mb-1">Banho & Tosa</p>
+                <div class="flex items-end gap-2">
+                    <span class="text-4xl font-black text-popDark">09</span>
+                    <span class="text-xs font-bold text-popPink mb-1">em andamento</span>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-[2rem] border-b-8 border-popOrange">
+                <p class="text-[10px] font-black text-popOrange uppercase tracking-widest mb-1">Alertas Vacina</p>
+                <div class="flex items-end gap-2">
+                    <span class="text-4xl font-black text-popDark">12</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card p-8 rounded-[2.5rem]">
+                <h3 class="text-xl font-black text-popDark uppercase mb-6 flex items-center gap-2">
+                    <i class="fas fa-clock text-popBlue"></i> Check-in & Triagem
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-popLight rounded-2xl border-l-4 border-popLime">
+                        <div>
+                            <p class="font-black text-popDark text-sm">Thor (Golden Retriever)</p>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase">Tutor: Ricardo Silva • Banho</p>
+                        </div>
+                        <span class="bg-popLime text-popDark text-[10px] px-3 py-1 rounded-full font-black">AGUARDANDO</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-popLight rounded-2xl border-l-4 border-popOrange">
+                        <div>
+                            <p class="font-black text-popDark text-sm">Luna (Siames)</p>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase">Tutor: Maria Clara • Consulta</p>
+                        </div>
+                        <span class="bg-popOrange text-white text-[10px] px-3 py-1 rounded-full font-black">EM TRIAGEM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-[2.5rem] bg-popBlue text-white">
+                <h3 class="text-xl font-black uppercase mb-2">Agenda Online</h3>
+                <p class="text-xs font-bold text-white/70 mb-6 uppercase tracking-widest">Ações Rápidas</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="switchTab('agenda')" class="bg-white/10 hover:bg-white/20 p-4 rounded-2xl text-left transition-all border border-white/10">
+                        <i class="fas fa-plus mb-2"></i>
+                        <p class="text-xs font-black uppercase">Novo Agendamento</p>
+                    </button>
+                    <button class="bg-popLime text-popDark p-4 rounded-2xl text-left transition-all border border-popLime">
+                        <i class="fas fa-file-invoice-dollar mb-2"></i>
+                        <p class="text-xs font-black uppercase">Emitir NF-e</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-agenda" class="hidden animate-fade">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <h2 class="text-4xl font-black text-popDark uppercase tracking-tighter">Agenda Multiprofissional</h2>
+            <div class="flex gap-2">
+                <span class="bg-popBlue/10 text-popBlue px-4 py-2 rounded-xl text-xs font-bold border border-popBlue/20">VETERINÁRIA</span>
+                <span class="bg-popPink/10 text-popPink px-4 py-2 rounded-xl text-xs font-bold border border-popPink/20">PET SHOP</span>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Exemplo Clínica -->
+            <div class="glass-card p-6 rounded-3xl border-l-8 border-popBlue">
+                <div class="flex justify-between mb-4">
+                    <span class="text-[10px] font-black bg-popBlue text-white px-2 py-1 rounded">09:00 - 09:45</span>
+                    <i class="fas fa-stethoscope text-popBlue"></i>
+                </div>
+                <h4 class="font-black text-popDark text-lg">Dr. Ricardo (Vet)</h4>
+                <p class="text-xs font-bold text-slate-500 uppercase mt-1">Paciente: Zeus (Pitbull)</p>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-popBlue"><i class="fas fa-check-circle"></i> Confirmado</span>
+                    <button class="text-[10px] font-black uppercase bg-popDark text-white px-3 py-1 rounded-lg">Detalhes</button>
+                </div>
+            </div>
+
+            <!-- Exemplo Estética -->
+            <div class="glass-card p-6 rounded-3xl border-l-8 border-popPink">
+                <div class="flex justify-between mb-4">
+                    <span class="text-[10px] font-black bg-popPink text-white px-2 py-1 rounded">10:30 - 11:30</span>
+                    <i class="fas fa-cut text-popPink"></i>
+                </div>
+                <h4 class="font-black text-popDark text-lg">Mariana (Estética)</h4>
+                <p class="text-xs font-bold text-slate-500 uppercase mt-1">Paciente: Luna (Poodle)</p>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-popOrange"><i class="fas fa-clock"></i> Aguardando</span>
+                    <button class="text-[10px] font-black uppercase bg-popDark text-white px-3 py-1 rounded-lg">Check-in</button>
+                </div>
+            </div>
+
+            <!-- Exemplo Vacina -->
+            <div class="glass-card p-6 rounded-3xl border-l-8 border-popBlue">
+                <div class="flex justify-between mb-4">
+                    <span class="text-[10px] font-black bg-popBlue text-white px-2 py-1 rounded">14:00 - 14:30</span>
+                    <i class="fas fa-syringe text-popBlue"></i>
+                </div>
+                <h4 class="font-black text-popDark text-lg">Dra. Heloísa (Vet)</h4>
+                <p class="text-xs font-bold text-slate-500 uppercase mt-1">Paciente: Pipoca (Felis)</p>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-popPink"><i class="fas fa-exclamation-triangle"></i> Vacina Atrasada</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-crm" class="hidden animate-fade">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-4xl font-black text-popDark uppercase tracking-tighter">Gestão de Clientes</h2>
+            <button class="bg-popDark text-white px-6 py-3 rounded-2xl font-black text-xs hover:bg-popBlue transition-colors uppercase tracking-widest shadow-xl">+ Novo Cliente</button>
+        </div>
+        
+        <div class="overflow-x-auto glass-card rounded-[2.5rem]">
+            <table class="w-full text-left min-w-[600px]">
+                <thead class="bg-popDark text-white uppercase text-[10px] tracking-widest">
+                    <tr>
+                        <th class="p-6 whitespace-nowrap">Tutor / Contato</th>
+                        <th class="p-6 whitespace-nowrap">Pet / Raça</th>
+                        <th class="p-6 whitespace-nowrap">Status / Planos</th>
+                        <th class="p-6 whitespace-nowrap">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-popBlue/5 transition-colors">
+                        <td class="p-6">
+                            <p class="font-black text-popDark">Douglas Silva Ferreira</p>
+                            <p class="text-[10px] text-popBlue font-bold underline cursor-pointer"><i class="fab fa-whatsapp"></i> (11) 98765-4321</p>
+                        </td>
+                        <td class="p-6">
+                            <p class="font-bold">Max (Beagle)</p>
+                            <p class="text-[10px] text-slate-400 font-black uppercase">Peso: 12kg | 4 anos</p>
+                        </td>
+                        <td class="p-6">
+                            <span class="bg-popLime text-popDark text-[10px] px-3 py-1.5 rounded-lg font-black uppercase whitespace-nowrap inline-block">Plano Mensal Ativo</span>
+                        </td>
+                        <td class="p-6">
+                            <button class="p-3 bg-popLight hover:bg-popBlue hover:text-white rounded-xl transition-all text-popBlue"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-popBlue/5 transition-colors">
+                        <td class="p-6">
+                            <p class="font-black text-popDark">Laís Vieira de Oliveira</p>
+                            <p class="text-[10px] text-popBlue font-bold underline cursor-pointer"><i class="fab fa-whatsapp"></i> (11) 91234-5678</p>
+                        </td>
+                        <td class="p-6">
+                            <p class="font-bold">Bella (Persa)</p>
+                            <span class="bg-popOrange/10 text-popOrange text-[9px] px-2 py-0.5 rounded font-black uppercase whitespace-nowrap">Alergia: Frango</span>
+                        </td>
+                        <td class="p-6">
+                            <span class="bg-popPink text-white text-[10px] px-3 py-1.5 rounded-lg font-black uppercase whitespace-nowrap inline-block">Retorno Pendente</span>
+                        </td>
+                        <td class="p-6">
+                            <button class="p-3 bg-popLight hover:bg-popBlue hover:text-white rounded-xl transition-all text-popBlue"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-clinica" class="hidden animate-fade">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="glass-card p-8 rounded-[2.5rem] border-t-8 border-popBlue mb-8">
+                    <div class="flex justify-between items-start mb-10">
+                        <div>
+                            <h2 class="text-4xl font-black text-popDark uppercase tracking-tighter">Histórico Médico</h2>
+                            <p class="text-popBlue font-bold text-xs uppercase mt-2">Paciente: Thor (Golden Retriever)</p>
+                        </div>
+                        <button class="bg-popLime text-popDark px-6 py-3 rounded-2xl font-black text-xs uppercase shadow-lg hover:scale-105 transition-all">Nova Anamnese</button>
+                    </div>
+
+                    <div class="relative pl-8 border-l-4 border-popBlue/20 space-y-10">
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-4 h-4 rounded-full bg-popBlue border-4 border-white shadow-[0_0_10px_rgba(82,0,255,0.5)]"></div>
+                            <p class="text-[10px] font-black text-popBlue uppercase mb-1">15/10/2025 - Consulta Geral</p>
+                            <div class="bg-slate-50 p-5 rounded-3xl border border-slate-100">
+                                <p class="text-sm font-bold text-popDark mb-2 uppercase tracking-wide">Relato do Tutor:</p>
+                                <p class="text-sm text-slate-600">Apresenta coceira intensa na orelha esquerda há 3 dias. Sem febre.</p>
+                                <div class="mt-4 flex gap-2">
+                                    <span class="text-[10px] font-black bg-popBlue/10 text-popBlue px-3 py-1 rounded-full uppercase">Otocanis Prescrito</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-4 h-4 rounded-full bg-popPink border-4 border-white shadow-[0_0_10px_rgba(249,0,255,0.5)]"></div>
+                            <p class="text-[10px] font-black text-popPink uppercase mb-1">02/09/2025 - Vacinação</p>
+                            <div class="bg-slate-50 p-5 rounded-3xl border border-slate-100">
+                                <p class="text-sm text-slate-600 font-bold uppercase"><i class="fas fa-check-circle text-popLime"></i> V10 + Raiva aplicada.</p>
+                                <p class="text-[10px] text-slate-400 mt-1 uppercase font-black tracking-widest">Próxima: 02/09/2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="glass-card p-8 rounded-[2.5rem] bg-popDark text-white">
+                    <h4 class="font-black uppercase text-sm mb-4 border-b border-white/10 pb-2">Cartão de Vacinas</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-400">V10 (ANUAL)</span>
+                            <span class="text-popLime font-black">EM DIA</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-400">RAIVA</span>
+                            <span class="text-popLime font-black">EM DIA</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-400">LEISHMANIOSE</span>
+                            <span class="text-popOrange font-black uppercase">VENCE EM 15D</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-[2.5rem] border-2 border-popBlue border-dashed">
+                    <h4 class="font-black uppercase text-sm mb-4 text-popDark">Receituário Digital</h4>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">Emita prescrições assinadas digitalmente e envie via WhatsApp ou SMS.</p>
+                    <button class="w-full bg-popBlue text-white py-4 rounded-2xl font-black text-xs uppercase hover:shadow-[0_0_20px_rgba(82,0,255,0.4)] transition-all">
+                        Emitir Prescrição
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABA: PORTAL DO TUTOR (AGENDAMENTO ONLINE) -->
+    <section id="tab-portal" class="hidden animate-fade">
+        <div class="max-w-3xl mx-auto glass-card p-10 rounded-[3rem] border-4 border-popLime/30">
+            <div class="text-center mb-10">
+                <div class="inline-block bg-popLime text-popDark px-4 py-1 rounded-full text-[10px] font-black uppercase mb-4 tracking-widest">Área do Cliente</div>
+                <h2 class="text-4xl font-black text-popDark uppercase tracking-tighter">Agendamento Online</h2>
+                <p class="text-slate-500 font-medium mt-2">Reserve seu horário em segundos.</p>
+            </div>
+
+            <form class="space-y-6" onsubmit="event.preventDefault(); showPopAlert('Sucesso!', 'Seu agendamento foi pré-confirmado.', 'success');">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-popBlue ml-4">Nome do Pet</label>
+                        <input type="text" placeholder="Ex: Max" class="w-full bg-popLight p-4 rounded-2xl border-2 border-transparent focus:border-popBlue outline-none font-bold transition-all">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-popBlue ml-4">Serviço Desejado</label>
+                        <select class="w-full bg-popLight p-4 rounded-2xl border-2 border-transparent focus:border-popBlue outline-none font-bold transition-all appearance-none">
+                            <option>Consulta Veterinária</option>
+                            <option>Banho e Tosa</option>
+                            <option>Estética VIP</option>
+                            <option>Vacinação</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="date" class="w-full bg-popLight p-4 rounded-2xl border-2 border-transparent focus:border-popBlue outline-none font-bold transition-all">
+                    <input type="time" class="w-full bg-popLight p-4 rounded-2xl border-2 border-transparent focus:border-popBlue outline-none font-bold transition-all">
+                </div>
+                <button type="submit" class="w-full bg-popLime text-popDark py-5 rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl hover:bg-popDark hover:text-white transition-all">Confirmar Solicitação</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    function switchTab(tabId) {
+        // Esconder todas as abas no container principal
+        document.querySelectorAll('main > section').forEach(section => {
+            section.classList.add('hidden');
+        });
+        
+        // Mostrar a aba selecionada
+        const targetSection = document.getElementById(`tab-${tabId}`);
+        if (targetSection) {
+            targetSection.classList.remove('hidden');
+        }
+
+        // Atualizar estado visual da sidebar
+        document.querySelectorAll('.sidebar-item').forEach(btn => {
+            btn.classList.remove('active');
+            btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/10');
+        });
+
+        const activeBtn = document.getElementById(`btn-${tabId}`);
+        if (activeBtn) {
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/10');
+        }
+    }
+
+    function showPopAlert(title, message, type) {
+        const alertDiv = document.createElement('div');
+        const bgColor = type === 'success' ? 'bg-popLime' : 'bg-popOrange';
+        const textColor = type === 'success' ? 'text-popDark' : 'text-white';
+        
+        alertDiv.className = `fixed top-10 right-10 ${bgColor} ${textColor} px-8 py-5 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.3)] z-[100] transform transition-all duration-500 translate-x-full border-4 border-popDark/10 font-black uppercase text-sm max-w-sm`;
+        alertDiv.innerHTML = `<div class="mb-1 text-lg">${title}</div><div class="text-[10px] font-bold opacity-80">${message}</div>`;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(() => { alertDiv.style.transform = 'translateX(0)'; }, 100);
+        setTimeout(() => {
+            alertDiv.style.transform = 'translateX(150%)';
+            setTimeout(() => alertDiv.remove(), 500);
+        }, 4000);
+    }
+
+    window.onload = () => {
+        console.log("Agend-Au Electropop Fix - Ready");
+    };
+</script>
+
+</body>
+</html>
